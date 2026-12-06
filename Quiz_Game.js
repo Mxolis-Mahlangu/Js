@@ -34,11 +34,11 @@ const questions = [
     choices: ["String", "Number", "Boolean"],
     answer: "Boolean"
   }
-];
+]
 
 const getRandomQuestion = (questions) =>{
   const randomIndex = Math.floor(Math.random() * questions.length);
-  return questions[randomIndex]
+  return questions[randomIndex];
 }
 
 const getRandomComputerChoice = (choices) => {
