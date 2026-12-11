@@ -1,0 +1,1 @@
+// create a function that repeats a given string a specific number of times. For the purpose of this lab, do not use the built-in .repeat() method.
