@@ -24,3 +24,4 @@ function repeatStringNumTimes(str, num) {
   // return the new string
   return result;
 }   
+
