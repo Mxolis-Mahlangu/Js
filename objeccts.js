@@ -25,6 +25,14 @@ let contacts = [
   },
 ];
 
+// How it works
+// 1. Loop through the contacts array.
+// 2. Check whether contacts[i].firstName matches the name passed in.
+// 3. If the name matches, check whether the property exists using hasOwnProperty().
+// 4. If it exists, return its value using contacts[i][prop].
+// 5. If the property doesn't exist, return "No such property".
+// 6. If no contact matches the name, return "No such contact".
+
 function lookUpProfile(name, prop) {
   for (let i = 0; i < contacts.length; i++) {
     if (contacts[i].firstName === name) {
