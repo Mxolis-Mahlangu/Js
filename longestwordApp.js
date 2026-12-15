@@ -1,13 +1,13 @@
 function findLongestWordLength(sentence) {
-  let longestWord = 0;
+  let longestLength = 0;
 
-  for (const word of sentence.split(" ")) {
-    if (word.length > longestWord) {
-      longestWord = word.length;
+  for (const word of sentence.split(/\s+/)) {
+    if (word.length > longestLength) {
+      longestLength = word.length;
     }
   }
 
-  return longestWord;
+  return longestLength;
 }
 
 console.log(findLongestWordLength("The quick brown fox jumped over the lazy dog")); // 6
