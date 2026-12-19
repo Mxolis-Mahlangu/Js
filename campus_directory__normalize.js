@@ -60,16 +60,21 @@ const rawData = {
 
 
 
+  
 function getInstructorByEmail(email) {
   for (const dept in rawData) {
     const programs = rawData[dept].programs;
 
     for (const program of programs) {
-        //loop to iterate over each instructor in the instructure array
-        for (const instructor of )
+      for (const instructor of program["instructors"]) {
+        if (instructor.email === email) {
+          return instructor.name; 
+        }
+      }
     }
   }
   return null;
 }
+
 
 console.log(getInstructorByEmail("fatima@example.com"));
