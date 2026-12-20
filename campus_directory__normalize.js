@@ -78,6 +78,7 @@ const rawData = {
 
 
 // console.log(getInstructorByEmail("fatima@example.com"));
+
 function normalizeDirectory(rawData) {
   const departmentsById = {};
   const programsById = {};
@@ -86,9 +87,14 @@ function normalizeDirectory(rawData) {
 
   const departmentEntries = Object.entries(rawData);
 
-  console.log(departmentEntries);
-  
+  for (let i = 0; i < departmentEntries.length; i++) {
 
+    const [departmentName, departmentData] = departmentEntries[i];
+
+    console.log(departmentName);
+    console.log(departmentData);
+
+  }
 }
 
 normalizeDirectory(rawData);
