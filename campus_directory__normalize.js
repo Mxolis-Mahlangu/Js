@@ -193,4 +193,4 @@ function normalizeDirectory(rawData) {
 
 }
 
-normalizeDirectory(rawData);
+// normalizeDirectory(rawData);
