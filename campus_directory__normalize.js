@@ -60,7 +60,7 @@ const rawData = {
 
 
 
-  
+
 // function getInstructorByEmail(email) {
 //   for (const dept in rawData) {
 //     const programs = rawData[dept].programs;
@@ -175,11 +175,17 @@ function normalizeDirectory(rawData) {
       departmentsById[departmentId].programIds.push(program.id);
 
       // Loop through instructors
+      departmentsById[departmentId].programIds.push(program.id);
       for (let k = 0; k < program.instructors.length; k++) {
         const instructor = program.instructors[k];
 
-        console.log(instructor);
-      }
+        instructorsById[instructor.id] = {
+          ...instructor,
+          programId: program.id,
+          departmentId,
+        };
+
+        console.log(instructorsById[instructor.id]);
     }
 
     console.log(departmentsById[departmentId]);
