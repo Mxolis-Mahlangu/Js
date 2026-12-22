@@ -224,7 +224,40 @@ function listRoomsByBuilding(buildingCode, normalizedData) {
 }
 
 
-function renderDirectorySummary(normalizedData) {
 
-  
+
+function renderDirectorySummary(normalizedData) {
+  const departments = Object.keys(normalizedData.departmentsById).length;
+  const programs = Object.keys(normalizedData.programsById).length;
+  const instructors = Object.keys(normalizedData.instructorsById).length;
+
+  const instructorValues = Object.values(normalizedData.instructorsById);
+  let missingOfficeHours = 0;
+
+  for (let i = 0; i < instructorValues.length; i++) {
+    if (instructorValues[i].officeHours == null) {
+      missingOfficeHours++;
+    }
+  }
+
+  const programValues = Object.values(normalizedData.programsById);
+  let programsWithoutRooms = 0;
+
+  for (let i = 0; i < programValues.length; i++) {
+    if (programValues[i].room == null) {
+      programsWithoutRooms++;
+    }
+  }
+
+  return `
+Campus Directory Summary
+------------------------
+Departments: ${departments}
+Programs: ${programs}
+Instructors: ${instructors}
+Missing Office Hours: ${missingOfficeHours}
+Programs Without Rooms: ${programsWithoutRooms}
+`;
+}
+
 }
