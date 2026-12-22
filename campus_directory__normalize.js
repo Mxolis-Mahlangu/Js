@@ -261,3 +261,5 @@ Programs Without Rooms: ${programsWithoutRooms}
 }
 
 }
+
+console.log(renderDirectorySummary(normalizedData));
