@@ -130,4 +130,3 @@ function normalizeDirectory(rawData) {
 
 }
 
-// normalizeDirectory(rawData);
