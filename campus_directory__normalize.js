@@ -126,7 +126,105 @@ function normalizeDirectory(rawData) {
     }
 
     console.log(departmentsById[departmentId]);
+    
   }
 
 }
+function normalizeDirectory(rawData) {
+  const departmentsById = {};
+  const programsById = {};
+  const instructorsById = {};
+  const instructorsByEmail = {};
 
+  const departmentEntries = Object.entries(rawData);
+
+  for (let i = 0; i < departmentEntries.length; i++) {
+
+    const [departmentName, departmentData] = departmentEntries[i];
+
+    const departmentId = departmentData.Dept_code || `dept-${i + 1}`;
+
+    departmentsById[departmentId] = {
+      id: departmentId,
+      code: departmentData.Dept_code,
+      name: departmentName,
+      programIds: [],
+    };
+
+    for (let j = 0; j < departmentData.programs.length; j++) {
+      const program = departmentData.programs[j];
+
+      programsById[program.id] = {
+        ...program,
+        departmentId,
+      };
+
+      departmentsById[departmentId].programIds.push(program.id);
+      for (let k = 0; k < program.instructors.length; k++) {
+        const instructor = program.instructors[k];
+
+        instructorsById[instructor.id] = {
+          ...instructor,
+          programId: program.id,
+          departmentId,
+        };
+
+        if (instructor.email) {
+          instructorsByEmail[instructor.email] = instructor.id;
+        }
+      }
+    }
+  }
+
+  return {
+    departmentsById,
+    programsById,
+    instructorsById,
+    instructorsByEmail,
+  };
+}
+
+const normalizedData = normalizeDirectory(rawData);
+
+
+function getInstructorByEmail(email, normalizedData) {
+  const instructorId = normalizedData.instructorsByEmail[email];
+
+  if (!instructorId) {
+    return "Instructor not found";
+  }
+
+  const instructor = normalizedData.instructorsById[instructorId];
+  const department = normalizedData.departmentsById[instructor.departmentId];
+
+  return {
+    name: instructor.name ?? "Unknown Instructor",
+    officeHours: instructor.officeHours ?? "Not Available",
+    department: department.name ?? "Unknown Department",
+  };
+}
+
+
+function listRoomsByBuilding(buildingCode, normalizedData) {
+
+  const programValues = Object.values(normalizedData.programsById);
+  const rooms = [];
+
+  for (let i = 0; i < programValues.length; i++) {
+    const program = programValues[i];
+    const department = normalizedData.departmentsById[program.departmentId];
+
+    if (department.code === buildingCode && program.room != null) {
+      rooms.push(program.room);
+    }
+  }
+
+  rooms.sort();
+  return rooms;
+}
+
+
+function renderDirectorySummary(normalizedData) {
+
+  
+}
